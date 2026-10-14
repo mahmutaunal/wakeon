@@ -14,6 +14,7 @@ class _FakePurchaseGateway implements PurchaseGateway {
   bool buyCalled = false;
   bool restoreCalled = false;
   bool completeCalled = false;
+  Set<String>? queriedIdentifiers;
   List<PurchaseDetails>? ownedPurchases;
 
   final product = ProductDetails(
@@ -35,6 +36,7 @@ class _FakePurchaseGateway implements PurchaseGateway {
   Future<ProductDetailsResponse> queryProductDetails(
     Set<String> identifiers,
   ) async {
+    queriedIdentifiers = Set.of(identifiers);
     return ProductDetailsResponse(productDetails: [product], notFoundIDs: []);
   }
 
@@ -97,16 +99,34 @@ void main() {
     await gateway.updates.close();
   });
 
-  test('uses independent product identifiers for Android and iOS', () {
+  test('matches the configured products in Google Play and App Store', () {
     expect(
       PremiumConfig.productIdFor(TargetPlatform.android),
-      PremiumConfig.androidProductId,
+      'wakeon_premium',
     );
     expect(
       PremiumConfig.productIdFor(TargetPlatform.iOS),
-      PremiumConfig.iosProductId,
+      'wakeon_premium',
     );
-    expect(PremiumConfig.androidProductId, isNot(PremiumConfig.iosProductId));
+  });
+
+  test('queries the existing App Store product on iOS', () async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    SharedPreferences.setMockInitialValues({});
+    final preferences = await SharedPreferences.getInstance();
+    final gateway = _FakePurchaseGateway();
+    final controller = PremiumController(
+      preferences: preferences,
+      gateway: gateway,
+    );
+    addTearDown(controller.dispose);
+    addTearDown(gateway.updates.close);
+
+    await controller.initialize();
+
+    expect(gateway.queriedIdentifiers, {'wakeon_premium'});
+    expect(controller.canPurchase, isTrue);
   });
 
   test('successful store update grants and persists Premium', () async {

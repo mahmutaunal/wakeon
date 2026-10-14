@@ -37,12 +37,12 @@
 		<string>_smb._tcp.</string>
 		<string>_rdp._tcp.</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Wakeon may use the camera when you choose to capture a file for importing device or backup data.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Wakeon scans your local network to help you find and wake your devices.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Wakeon uses your location while the app is open to identify the current Wi-Fi network and discover devices you can wake.</string>
-	<key>NSCameraUsageDescription</key>
-	<string>Wakeon may use the camera when you choose to capture a file for importing device or backup data.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Wakeon may access your photo library when you choose a file from it for importing device or backup data.</string>
 	<key>NSUserTrackingUsageDescription</key>

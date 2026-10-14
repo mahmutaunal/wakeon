@@ -225,9 +225,9 @@ Release builds always ignore this override.
 
 ## Platform-specific store configuration
 
-Android and iOS monetization identifiers are intentionally isolated. The
-Android Premium product remains `wakeon_premium`; the iOS non-consumable is
-`wakeon_premium_ios`. They can be overridden independently with
+Android and iOS monetization settings are configured independently.
+Each store has its own non-consumable product with the ID `wakeon_premium`.
+The product IDs can be overridden independently with
 `ANDROID_PREMIUM_PRODUCT_ID` and `IOS_PREMIUM_PRODUCT_ID` build defines.
 
 iOS release builds contain their own AdMob app, banner, and interstitial IDs.

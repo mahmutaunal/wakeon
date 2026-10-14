@@ -10,7 +10,7 @@ abstract final class PremiumConfig {
   );
   static const iosProductId = String.fromEnvironment(
     'IOS_PREMIUM_PRODUCT_ID',
-    defaultValue: 'wakeon_premium_ios',
+    defaultValue: 'wakeon_premium',
   );
 
   static String get productId => productIdFor(defaultTargetPlatform);
