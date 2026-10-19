@@ -1,6 +1,7 @@
 # Wakeon
 
 [![Google Play](https://img.shields.io/badge/Google_Play-Download-success?logo=google-play)](https://play.google.com/store/apps/details?id=com.alpwarestudio.wakeon)
+[![App Store](https://img.shields.io/badge/App_Store-Download-blue?logo=apple)](https://apps.apple.com/us/app/wakeon-wake-on-lan/id6813891781)
 
 Wakeon is a simple, modern, and open-source Wake-on-LAN application built with Flutter.
 
