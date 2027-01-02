@@ -2,7 +2,7 @@
 
 Thank you for considering contributing to Wakeon.
 
-Wakeon is a simple, privacy-first, open-source Wake-on-LAN application built with Flutter. The goal of the project is to provide a modern, reliable, and easy-to-use Wake-on-LAN experience without ads, tracking, user accounts, or unnecessary complexity.
+Wakeon is a simple, privacy-first, open-source Wake-on-LAN application built with Flutter. The goal of the project is to provide a modern, reliable, and easy-to-use Wake-on-LAN experience without user accounts or unnecessary complexity. The app is free with ads, and an optional one-time purchase removes them.
 
 ## Code of Conduct
 
@@ -96,8 +96,8 @@ Features generally considered out of scope include:
 
 - User accounts
 - Cloud synchronization
-- Analytics and tracking
-- Advertising SDKs
+- Additional analytics or tracking
+- Additional advertising SDKs
 - Unrelated networking tools
 
 ## Localization
